@@ -19,6 +19,7 @@
     "astro": "^7.2.9",
     "fs": "^0.0.1-security",
     "js-yaml": "^5.4.1",
+    "leaflet": "^1.9.4",
     "nvm": "^0.0.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^26.4.0"
   }
 }
