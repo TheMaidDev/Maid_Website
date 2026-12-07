@@ -1,0 +1,205 @@
+.wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Панель выбора карты + копировать: */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mapList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mapButton {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+
+  padding: 0.4rem 0.95rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--glass-effect-background-dark);
+  backdrop-filter: blur(16px);
+  color: #dbdfe4;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.mapButton:hover {
+  color: #ffffff;
+  border-color: rgba(255, 157, 66, 0.4);
+  text-shadow: 0 0 12px rgba(255, 157, 66, 0.6);
+}
+
+.mapButton.active {
+  color: #ff9d42;
+  font-weight: 600;
+  border-color: rgba(255, 157, 66, 0.5);
+  background: rgba(255, 157, 66, 0.08);
+  text-shadow: 0 0 14px rgba(255, 157, 66, 0.4);
+}
+
+.coordsCard {
+  appearance: none;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  background: rgba(22, 23, 26, 0.95);
+  border: 1px solid rgba(255, 157, 66, 0.25);
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  height: 44px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.coordsCard:hover:not(:disabled) {
+  border-color: rgba(255, 157, 66, 0.6);
+  background: rgba(30, 32, 38, 0.95);
+  box-shadow: 0 0 15px rgba(255, 157, 66, 0.15);
+}
+
+.coordsCard.copied {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.coordsCard:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.coordsGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.coordsLabel {
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #8c929d;
+}
+
+.coordsValue {
+  min-width: 3ch;
+  font-family: monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ff9d42;
+}
+
+.copyBadge {
+  display: inline-grid;
+  justify-items: end;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #949ba4;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+
+.badgeState {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badgeHidden {
+  visibility: hidden;
+}
+
+.coordsCard:hover:not(:disabled) .copyBadge {
+  color: #ffffff;
+}
+
+.coordsCard.copied .copyBadge {
+  color: #4ade80;
+}
+
+/* Окно карты: */
+.viewer {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 157, 66, 0.3);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(255, 157, 66, 0.08);
+  background: #0b0c10;
+}
+
+.map {
+  height: 100%;
+}
+
+/* Прозрачный фон Leaflet: под ним — тёмный фон .viewer */
+.map:global(.leaflet-container) {
+  background: transparent;
+}
+
+/* Без сглаживания при увеличении больше 100% */
+.pixelated :global(.leaflet-tile) {
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  color: #949ba4;
+  font-size: 1.05rem;
+  background: rgba(11, 12, 16, 0.85);
+  pointer-events: none;
+}
+
+/* ================= КНОПКИ ЗУМА LEAFLET ================= */
+.map :global(.leaflet-bar) {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.map :global(.leaflet-bar a) {
+  background: var(--glass-effect-background-dark);
+  backdrop-filter: blur(16px);
+  color: #dbdfe4;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.map :global(.leaflet-bar a:hover) {
+  background: rgba(255, 157, 66, 0.15);
+  color: #ff9d42;
+  text-shadow: none;
+}
+
+.map :global(.leaflet-bar a.leaflet-disabled) {
+  background: var(--glass-effect-background-dark);
+  color: #4b4f57;
+}
+

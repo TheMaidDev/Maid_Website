@@ -15,6 +15,8 @@ interface Props {
    */
   pageType?: 'website' | 'page' | 'article';
   publishDate?: Date | string; // Полезно передавать для новостей и статей
+  /** Расширить контент на всю высоту экрана */
+  fullHeight?: boolean;
 }
 
 const {
@@ -22,7 +24,8 @@ const {
   description = "Maid Station — ролевой сервер Space Station 14 с динамичными сменами и отзывчивой администрацией.",
   image = "/og-banner.png",
   pageType = "page",
-  publishDate
+  publishDate,
+  fullHeight = false
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.origin : 'https://maidstation.ru';
@@ -134,7 +137,7 @@ const ogType = pageType === 'article' ? 'article' : 'website';
     <!-- Микроразметка Schema.org -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
   </head>
-  <body>
+  <body class:list={{ 'full-height': fullHeight }}>
     <Navbar /> <!-- Навбар будет на всех страницах, использующих этот Layout -->
     
     <div class="container">
@@ -162,6 +165,20 @@ const ogType = pageType === 'article' ? 'article' : 'website';
       width: 100%;
       padding: 1rem;
     }
+  }
+
+  .full-height {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .full-height .container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
   }
 </style>
 
